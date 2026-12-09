@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AKT Tech Islamic Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="aktquiz.css">
+</head>
+<body>
+<!--
+  ONE PAGE, TWO SCREENS (pure HTML and CSS, no JavaScript)
+  Screen 1: #register  – shown first.
+  Screen 2: #quiz      – the registration form sends people to #quiz,
+                          and CSS (:target) shows it and hides screen 1.
+-->
+<div class="page">
+  <!-- ===== Header (shown on both screens) ===== -->
+  <header class="brand">
+    <!-- <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div> -->
+     <img src="IMG_1395.JPG" alt="ttt">
+    <b>AKT</b><span>Tech</span>
+  </header>
+
+  <!-- ===== SCREEN 1: REGISTRATION ===== -->
+  <section class="register" id="register">
+    <p class="steps"><b>Step 1: Register</b> <span>›</span> <span>Step 2: Take the quiz</span></p>
+    <h1>Register to take the quiz</h1>
+    <p class="intro">Fill in your details below. When you press the button, the quiz opens.</p>
+
+    <!-- The browser checks the required fields, then opens the quiz screen. -->
+    <form class="reg" action="#quiz" method="get">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required minlength="2">
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone number <small>(optional)</small></label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" name="agree" required>
+        I agree that AKT Tech can store my details and contact me about my result.
+      </label>
+
+      <button class="btn" type="submit">Start the quiz</button>
+    </form>
+  </section>
+
+  <!-- ===== SCREEN 2: THE QUIZ ===== -->
+  <section id="quiz">
+    <p class="steps"><span>Step 1: Register</span> <span>›</span> <b>Step 2: Take the quiz</b></p>
+    <h1>Islamic Knowledge Quiz</h1>
+    <p class="intro">Ten questions on the basics of Islam. Choose one answer for each, then press Submit to see your score.</p>
+
+    <!-- To add a question: copy one fieldset, use a new name and new ids,
+         and put class="ok" on the correct answer. -->
+    <form class="quiz">
+      <!-- stops the Enter key from submitting the form -->
+      <button type="submit" disabled hidden aria-hidden="true"></button>
+      <!-- the Submit switch -->
+      <input type="checkbox" id="submit" aria-label="Submit answers">
+
+      <fieldset class="q">
+        <legend><span class="text"><span class="n">1</span>How many pillars of Islam are there?</span></legend>
+        <div class="opts">
+          <input type="radio" name="q1" id="q1a"><label for="q1a">Three</label>
+          <input type="radio" name="q1" id="q1b"><label for="q1b">Four</label>
+          <input type="radio" name="q1" id="q1c" class="ok"><label for="q1c">Five</label>
+          <input type="radio" name="q1" id="q1d"><label for="q1d">Six</label>
+        </div>
+        <p class="note"></p>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><span class="text"><span class="n">2</span>Which pillar of Islam is the declaration of faith?</span></legend>
+        <div class="opts">
+          <input type="radio" name="q2" id="q2a" class="ok"><label for="q2a">Shahada</label>
+          <input type="radio" name="q2" id="q2b"><label for="q2b">Salah</label>
+          <input type="radio" name="q2" id="q2c"><label for="q2c">Zakat</label>
+          <input type="radio" name="q2" id="q2d"><label for="q2d">Sawm</label>
+        </div>
+        <p class="note"></p>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><span class="text"><span class="n">3</span>In which month do Muslims fast from dawn to sunset?</span></legend>
+        <div class="opts">
+          <input type="radio" name="q3" id="q3a"><label for="q3a">Shawwal</label>
+          <input type="radio" name="q3" id="q3b" class="ok"><label for="q3b">Ramadan</label>
+          <input type="radio" name="q3" id="q3c"><label for="q3c">Rajab</label>
+          <input type="radio" name="q3" id="q3d"><label for="q3d">Muharram</label>
+        </div>
+        <p class="note"></p>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><span class="text"><span class="n">4</span>In which city is the Kaaba located?</span></legend>
+        <div class="opts">
+          <input type="radio" name="q4" id="q4a"><label for="q4a">Madinah</label>
+          <input type="radio" name="q4" id="q4b"><label for="q4b">Jerusalem</label>
+          <input type="radio" name="q4" id="q4c"><label for="q4c">Cairo</label>
+          <input type="radio" name="q4" id="q4d" class="ok"><label for="q4d">Makkah</label>
+        </div>
+        <p class="note"></p>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><span class="text"><span class="n">5</span>Which angel brought revelation to the Prophet Muhammad ﷺ?</span></legend>
+        <div class="opts">
+          <input type="radio" name="q5" id="q5a"><label for="q5a">Mikail</label>
+          <input type="radio" name="q5" id="q5b"><label for="q5b">Israfil</label>
+          <input type="radio" name="q5" id="q5c" class="ok"><label for="q5c">Jibril</label>
+          <input type="radio" name="q5" id="q5d"><label for="q5d">Izrail</label>
+        </div>
+        <p class="note"></p>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><span class="text"><span class="n">6</span>How many surahs (chapters) are in the Quran?</span></legend>
+        <div class="opts">
+          <input type="radio" name="q6" id="q6a"><label for="q6a">99</label>
+          <input type="radio" name="q6" id="q6b" class="ok"><label for="q6b">114</label>
+          <input type="radio" name="q6" id="q6c"><label for="q6c">120</label>
+          <input type="radio" name="q6" id="q6d"><label for="q6d">150</label>
+        </div>
+        <p class="note"></p>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><span class="text"><span class="n">7</span>What is the first surah of the Quran?</span></legend>
+        <div class="opts">
+          <input type="radio" name="q7" id="q7a" class="ok"><label for="q7a">Al-Fatihah</label>
+          <input type="radio" name="q7" id="q7b"><label for="q7b">Al-Baqarah</label>
+          <input type="radio" name="q7" id="q7c"><label for="q7c">Al-Ikhlas</label>
+          <input type="radio" name="q7" id="q7d"><label for="q7d">Yasin</label>
+        </div>
+        <p class="note"></p>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><span class="text"><span class="n">8</span>Which prophet raised the foundations of the Kaaba with his son Ismail?</span></legend>
+        <div class="opts">
+          <input type="radio" name="q8" id="q8a"><label for="q8a">Nuh</label>
+          <input type="radio" name="q8" id="q8b"><label for="q8b">Musa</label>
+          <input type="radio" name="q8" id="q8c"><label for="q8c">Isa</label>
+          <input type="radio" name="q8" id="q8d" class="ok"><label for="q8d">Ibrahim</label>
+        </div>
+        <p class="note"></p>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><span class="text"><span class="n">9</span>What is the call to prayer announced from the mosque called?</span></legend>
+        <div class="opts">
+          <input type="radio" name="q9" id="q9a"><label for="q9a">Tarawih</label>
+          <input type="radio" name="q9" id="q9b"><label for="q9b">Khutbah</label>
+          <input type="radio" name="q9" id="q9c" class="ok"><label for="q9c">Adhan</label>
+          <input type="radio" name="q9" id="q9d"><label for="q9d">Tasbih</label>
+        </div>
+        <p class="note"></p>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><span class="text"><span class="n">10</span>What is the direction Muslims face when praying called?</span></legend>
+        <div class="opts">
+          <input type="radio" name="q10" id="q10a"><label for="q10a">Sunnah</label>
+          <input type="radio" name="q10" id="q10b" class="ok"><label for="q10b">Qibla</label>
+          <input type="radio" name="q10" id="q10c"><label for="q10c">Ummah</label>
+          <input type="radio" name="q10" id="q10d"><label for="q10d">Hijrah</label>
+        </div>
+        <p class="note"></p>
+      </fieldset>
+
+      <div class="result" role="status">
+        <p>Your score</p>
+        <div class="score"></div>
+        <p>Scroll up to see which answers were right.</p>
+      </div>
+
+      <div class="bar">
+        <span class="progress"></span>
+        <label class="btn send" for="submit">Submit answers</label>
+        <button class="btn retake" type="reset">Retake quiz</button>
+      </div>
+    </form>
+  </section>
+
+</div>
+<script src="aktquiz.js">
+</script>
+</body>
+</html>
